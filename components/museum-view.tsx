@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import type { MuseumWorldHandle } from "@/components/museum-world"
 import { ObjectIcon } from "@/components/object-icon"
-import { STAGE_COLORS, STAGE_LABELS, type Museum } from "@/lib/museum-schema"
+import { STAGE_COLORS, STAGE_HINTS, STAGE_LABELS, type Museum } from "@/lib/museum-schema"
 
 const MuseumWorld = dynamic(() => import("@/components/museum-world"), { ssr: false })
 
@@ -199,6 +199,9 @@ export function MuseumView({ museum }: { museum: Museum }) {
       <div className="eyebrow">
         Room {index + 1} · {STAGE_LABELS[room.stage]}
       </div>
+      <p className="room-question" style={{ margin: 0, fontStyle: "italic", fontSize: 15, lineHeight: 1.4, color: "var(--stage)", overflowWrap: "anywhere" }}>
+        {STAGE_HINTS[room.stage]}
+      </p>
       <h1 className="big">{room.title}</h1>
       <p style={{ margin: 0 }}>{room.plaque}</p>
       {room.quote && (
